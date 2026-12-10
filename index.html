@@ -208,6 +208,21 @@
       .gallery-note p strong { color: var(--ink); }
       .gallery-note .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--burg); margin-top: 0.45rem; }
 
+      /* Galeri Lukis Custom & Galeri Mural */
+      .custom-sec { background: linear-gradient(180deg, #eaf6ef 0%, #ddf0e4 100%); }
+      .mural-sec { background: linear-gradient(180deg, #f9ece7 0%, #f3dcd0 100%); }
+      .work-cap { padding: 0.9rem 0.2rem 0; }
+      .work-cap h3 { font-size: 1.35rem; }
+      .work-cap p { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.2rem; }
+      .empty-note {
+        border: 1.5px dashed var(--teal-mid); border-radius: var(--radius);
+        padding: 1.8rem 1.5rem; background: rgba(255, 255, 255, 0.55); text-align: center;
+      }
+      .empty-note .script { font-size: 2.1rem; color: var(--burg); display: block; margin-bottom: 0.4rem; line-height: 1.2; }
+      .empty-note p { color: var(--ink-soft); font-size: 0.95rem; max-width: 54ch; margin-inline: auto; }
+      .empty-note .btn { margin-top: 1.15rem; }
+      .mural-sec .empty-note { border-color: var(--burg); }
+
       /* Koleksi Terjual */
       .sold { background: linear-gradient(180deg, #f9ece7 0%, #f6e3dc 100%); }
       .sold-folder {
@@ -404,6 +419,8 @@
         <nav class="links" aria-label="Navigasi utama">
           <a href="#galeri">Galeri</a>
           <a href="#terjual">Terjual</a>
+          <a href="#galeri-custom">Custom</a>
+          <a href="#galeri-mural">Mural</a>
           <a href="#layanan">Layanan</a>
           <a href="#tentang">Tentang</a>
           <a href="#kontak">Kontak</a>
@@ -469,8 +486,8 @@
               <div class="pillar-body">
                 <p>Jaket jeans, celana jeans, dan sepatu Anda dilukis dengan desain pilihan — kaligrafi, karakter, sampai motif bebas. Motif dan warna dibicarakan dulu sebelum pengerjaan.</p>
                 <div class="pillar-tags">
-                  <a class="pill" href="#layanan">Lukis Jaket Jeans</a>
-                  <a class="pill" href="#layanan">Lukis Sepatu</a>
+                  <a class="pill" href="#galeri-custom">Galeri Custom</a>
+                  <a class="pill" href="#layanan">Pesan Custom</a>
                 </div>
               </div>
             </article>
@@ -485,8 +502,8 @@
               <div class="pillar-body">
                 <p>Lukisan dinding skala besar untuk rumah, kafe, sekolah, kantor, atau tempat ibadah — dari konsep sketsa sampai pengerjaan di lokasi, plus dekorasi ruangan lainnya.</p>
                 <div class="pillar-tags">
+                  <a class="pill" href="#galeri-mural">Galeri Mural</a>
                   <a class="pill" href="#layanan">Pembuatan Mural</a>
-                  <a class="pill" href="#kontak">Dekorasi</a>
                 </div>
               </div>
             </article>
@@ -568,6 +585,40 @@
             </div>
           </div>
           <p class="service-note"><strong>Cara memesan:</strong> ceritakan media dan desain yang Anda inginkan lewat formulir kontak di bawah atau langsung lewat WhatsApp. Harga dan waktu pengerjaan disepakati di awal, sebelum lukisan mulai dikerjakan.</p>
+        </div>
+      </section>
+
+      <!-- GALERI LUKIS CUSTOM -->
+      <section class="custom-sec" id="galeri-custom">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="num">Hasil Pesanan</span>
+            <h2>Galeri <span class="script">Lukis Custom</span></h2>
+            <p>Foto-foto hasil lukis custom Iman Tole — jaket jeans, celana jeans, dan sepatu yang sudah dilukis tangan satu per satu. Setiap pesanan punya desainnya sendiri, tidak ada yang persis sama.</p>
+          </div>
+          <div class="gallery-grid" id="customGrid"><!-- diisi oleh skrip --></div>
+          <div class="empty-note" id="customEmpty">
+            <span class="script">Segera dipajang…</span>
+            <p>Foto-foto hasil lukis custom sedang disiapkan untuk galeri ini. Ingin jaket, celana, atau sepatu Anda dilukis tangan? Ceritakan desainnya lewat WhatsApp — motif dan warna dibicarakan dulu sebelum pengerjaan.</p>
+            <a class="btn btn-solid" href="https://wa.me/6287771780804" target="_blank" rel="noopener">Pesan Lukis Custom via WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERI MURAL -->
+      <section class="mural-sec" id="galeri-mural">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="num">Karya di Dinding</span>
+            <h2>Galeri <span class="script">Mural</span></h2>
+            <p>Foto-foto mural yang sudah dikerjakan Iman Tole — lukisan dinding untuk rumah, kafe, sekolah, kantor, dan tempat ibadah, dari konsep sketsa sampai selesai di lokasi.</p>
+          </div>
+          <div class="gallery-grid" id="muralGrid"><!-- diisi oleh skrip --></div>
+          <div class="empty-note" id="muralEmpty">
+            <span class="script">Segera dipajang…</span>
+            <p>Foto-foto mural sedang disiapkan untuk galeri ini. Punya dinding yang ingin dilukis? Ceritakan konsep dan ukurannya lewat WhatsApp — desain dan pengerjaannya dibicarakan dulu sebelum dimulai.</p>
+            <a class="btn btn-solid" href="https://wa.me/6287771780804" target="_blank" rel="noopener">Tanya Pembuatan Mural via WhatsApp</a>
+          </div>
         </div>
       </section>
 
@@ -1013,6 +1064,32 @@
           opt.textContent = sizeKnown ? p.title + " (" + p.size + ")" : p.title;
           (p.sold ? groupSold : groupArt).appendChild(opt);
         });
+
+        /* Galeri Lukis Custom & Galeri Mural — foto ditambahkan ke daftar ini.
+           Setiap entri: { src, alt, title, note } */
+        var customWorks = [];
+        var muralWorks = [];
+
+        function renderWorks(list, gridId, emptyId) {
+          var g = document.getElementById(gridId);
+          var empty = document.getElementById(emptyId);
+          if (!g || !list.length) return;
+          if (empty) empty.style.display = "none";
+          list.forEach(function (w) {
+            var card = document.createElement("article");
+            card.className = "piece";
+            card.innerHTML =
+              '<span class="frame" style="display:block;"><span class="mat" style="display:block;">' +
+                '<span class="art" style="display:block; aspect-ratio: 4 / 3;">' +
+                  '<img class="photo" src="' + w.src + '" alt="' + w.alt + '" loading="lazy" />' +
+                "</span></span></span>" +
+              '<span class="work-cap" style="display:block;"><h3>' + w.title + "</h3>" +
+              (w.note ? "<p>" + w.note + "</p>" : "") + "</span>";
+            g.appendChild(card);
+          });
+        }
+        renderWorks(customWorks, "customGrid", "customEmpty");
+        renderWorks(muralWorks, "muralGrid", "muralEmpty");
 
         document.querySelectorAll("[data-service]").forEach(function (link) {
           link.addEventListener("click", function () {
