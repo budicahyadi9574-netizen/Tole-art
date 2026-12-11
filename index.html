@@ -415,6 +415,43 @@
         width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
         background: #fff; color: var(--ink); font-size: 1.25rem; cursor: pointer; line-height: 1;
       }
+
+      /* Tombol WhatsApp mengambang */
+      .wa-float {
+        position: fixed; right: 1.1rem; z-index: 55;
+        bottom: calc(1.1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem;
+      }
+      .wa-float-btn {
+        width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+        background: #25d366; color: #fff; display: grid; place-items: center;
+        box-shadow: 0 12px 28px rgba(18, 90, 50, 0.35);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .wa-float-btn:hover { background: #1eb856; transform: translateY(-2px); }
+      .wa-float-btn svg { width: 30px; height: 30px; fill: currentColor; display: block; }
+      .wa-float-panel {
+        width: min(300px, calc(100vw - 2.2rem)); background: #fff; color: var(--ink);
+        border-radius: 18px; box-shadow: 0 18px 44px rgba(38, 20, 16, 0.28);
+        padding: 1rem; display: none;
+      }
+      .wa-float-panel.open { display: block; }
+      .wa-float-panel p { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.7rem; }
+      .wa-float-panel p span { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-top: 0.15rem; }
+      .wa-opt {
+        display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .wa-opt + .wa-opt { margin-top: 0.55rem; }
+      .wa-opt:hover { border-color: #25d366; background: #f2fbf5; }
+      .wa-opt .wa-ic {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        background: #25d366; color: #fff; display: grid; place-items: center;
+      }
+      .wa-opt .wa-ic svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+      .wa-opt strong { display: block; font-size: 0.95rem; line-height: 1.3; }
+      .wa-opt small { display: block; font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.1rem; }
     </style>
   </head>
   <body>
@@ -742,12 +779,12 @@
               <div>
                 <span class="detail-label">WhatsApp</span>
                 <div class="wa-list">
-                  <a class="wa-card" href="https://wa.me/6287771780804" target="_blank" rel="noopener">
-                    <span><strong>Iman Tole</strong><small>Pelukis</small></span>
+                  <a class="wa-card" href="https://wa.me/6287771780804?text=Halo%20Iman%20Tole%2C%20saya%20mau%20tanya%20tentang%20lukisan%20TOLE%20ART" target="_blank" rel="noopener">
+                    <span><strong>Iman Tole</strong><small>Pelukis — chat WhatsApp</small></span>
                     <span class="wa-num">0877-7178-0804</span>
                   </a>
-                  <a class="wa-card" href="https://wa.me/6281212920431" target="_blank" rel="noopener">
-                    <span><strong>Budi Jaing</strong><small>Admin</small></span>
+                  <a class="wa-card" href="https://wa.me/6281212920431?text=Halo%20Admin%20TOLE%20ART%2C%20saya%20mau%20tanya%20tentang%20lukisan%20TOLE%20ART" target="_blank" rel="noopener">
+                    <span><strong>Admin Budi Jaing</strong><small>Admin — chat WhatsApp</small></span>
                     <span class="wa-num">0812-1292-0431</span>
                   </a>
                 </div>
@@ -787,6 +824,24 @@
         <span>© 2026 TOLE ART</span>
       </div>
     </footer>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG -->
+    <div class="wa-float" id="waFloat">
+      <div class="wa-float-panel" id="waPanel">
+        <p>Chat WhatsApp<span>Pilih mau chat ke siapa:</span></p>
+        <a class="wa-opt" href="https://wa.me/6287771780804?text=Halo%20Iman%20Tole%2C%20saya%20mau%20tanya%20tentang%20lukisan%20TOLE%20ART" target="_blank" rel="noopener">
+          <span class="wa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <span><strong>Iman Tole</strong><small>Pelukis · 0877-7178-0804</small></span>
+        </a>
+        <a class="wa-opt" href="https://wa.me/6281212920431?text=Halo%20Admin%20TOLE%20ART%2C%20saya%20mau%20tanya%20tentang%20lukisan%20TOLE%20ART" target="_blank" rel="noopener">
+          <span class="wa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <span><strong>Admin Budi Jaing</strong><small>Admin · 0812-1292-0431</small></span>
+        </a>
+      </div>
+      <button class="wa-float-btn" id="waFloatBtn" type="button" aria-label="Chat WhatsApp — pilih kontak" aria-expanded="false" aria-controls="waPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </button>
+    </div>
 
     <!-- MODAL DETAIL -->
     <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
@@ -1414,6 +1469,27 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done, fallback);
           } else { fallback(); }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var wrap = document.getElementById("waFloat");
+        var btn = document.getElementById("waFloatBtn");
+        var panel = document.getElementById("waPanel");
+        if (!wrap || !btn || !panel) return;
+        function setOpen(open) {
+          panel.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setOpen(!panel.classList.contains("open"));
+        });
+        panel.addEventListener("click", function (e) { e.stopPropagation(); });
+        document.addEventListener("click", function () { setOpen(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setOpen(false);
         });
       })();
     </script>
